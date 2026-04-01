@@ -13,7 +13,12 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./seeder.sql:/docker-entrypoint-initdb.d/02-seeder.sql:ro
 
-  lang:
+  verilog:
+    image: hdlc/iverilog
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: ["iverilog", "legacy.v"]
 
 volumes:
   postgres_data:
